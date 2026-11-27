@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Footwear product item in the Unity Leather storefront catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sourcingModel": { "type": "string", "enum": ["Unity Leather Own-Brand", "Curated Supplier Line"] },
+        "priceBdt": { "type": "number" },
+        "originalPriceBdt": { "type": "number" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isSampleListing": { "type": "boolean" },
+        "stockStatus": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "categoryId", "categoryLabel", "sourcingModel", "priceBdt", "stockStatus", "shortDescription", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Footwear category metadata for storefront navigation and shelves.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "subtitle", "image", "featured", "active", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront announcements, showroom details, and delivery settings.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "storeAddress": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "storePhone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "announcementText": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "announcementEnabled": { "type": "boolean" },
+        "barishalDeliveryFee": { "type": "number" },
+        "nationwideDeliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "storeAddress", "storePhone", "announcementEnabled", "barishalDeliveryFee", "nationwideDeliveryFee", "freeDeliveryThreshold", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public non-PII user identity anchor document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII-isolated private profile document holding email, phone, district, saved addresses, and wishlist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "district", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer footwear order record with strict owner/admin PII isolation and terminal Delivered lock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "deliveryOption": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "deliveryFeeBdt": { "type": "number" },
+        "paymentMethod": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "discountBdt": { "type": "number" },
+        "subtotalBdt": { "type": "number" },
+        "totalBdt": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending Verification", "Confirmed", "Packed", "In Transit", "Delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customerName", "phone", "district", "area", "address", "deliveryOption", "deliveryFeeBdt", "paymentMethod", "discountBdt", "subtotalBdt", "totalBdt", "status", "createdAt", "updatedAt"]
+    },
+    "VerifiedReview": {
+      "title": "VerifiedReview",
+      "description": "Customer product review tied to an authenticated author.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "orderId", "customerName", "district", "productName", "rating", "comment", "published", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Role marker granting administrative privileges for store operations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "ConnectionCheck": {
+      "title": "ConnectionCheck",
+      "description": "Connectivity verification document.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable footwear catalog items managed by admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable footwear categories managed by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront settings documents managed by admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user anchor with non-PII displayName and immutable customer role."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly owner/admin readable private PII profile including saved addresses and wishlist."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated strictly to the owning user or store admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/VerifiedReview" },
+      "description": "Customer reviews publicly readable when published, editable by author or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Database-backed admin authorization list."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionCheck" },
+      "description": "Connectivity check document path for getDocFromServer."
+    }
+  }
+}

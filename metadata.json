@@ -1,0 +1,6 @@
+{
+  "name": "Unity Leather — Handcrafted Footwear | Barishal",
+  "description": "Official e-commerce storefront and administration system for Unity Leather, a premium footwear retailer and own-brand footwear house in Barishal, Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
